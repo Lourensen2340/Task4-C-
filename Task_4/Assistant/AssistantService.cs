@@ -76,7 +76,7 @@ namespace Task_4.Assistant
                     return new AssistantAskResponse(fallbackAnswer, "fallback", moves);
                 }
 
-                using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+                using var doc = JsonDocument.Parse(await httpResponse.Content.ReadAsStringAsync(cancellationToken));
                 var content = doc.RootElement
                     .GetProperty("choices")[0]
                     .GetProperty("message")
