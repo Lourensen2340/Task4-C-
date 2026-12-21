@@ -33,7 +33,7 @@ namespace Task_4.Assistant
             }
 
             var contextSummary = BuildRulesContext(moves);
-            var fallbackAnswer = BuildBasedAnswer(
+            var fallbackAnswer = BuildRuleBasedAnswer(
                 request.Question, moves);
 
             if (string.IsNullOrWhiteSpace(_options.ApiKey))

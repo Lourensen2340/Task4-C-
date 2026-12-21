@@ -4,15 +4,13 @@ namespace Task_4.Domain
 {
     public static class MoveNameGenerator
     {
-        private static readonly string[] DefaultThreeMoves = ["Rock", "Paper", "Scissors"];
-        
-        public static string GeneralUniqueName { get; set; }
+        private static readonly string[] DefaultThreeMoves =
+            ["Rock", "Paper", "Scissors"];
 
-        private static readonly string[] NiceNames =
-        [
-            "Osiris", "Fire", "Borg", "Frost", "Volt", "Hydra", "Chronos",
-        "Nova", "Eclipse", "Titan", "Mirage", "Venom", "Aether", "Golem",
-        "Phoenix", "Quasar", "Vortex", "Siren", "Obsidian", "Zephyr"
-        ];
+        // incapsulates the default moves to avoid exposing the internal array directly
+        public static string[] DefaultThreeMoves1 => DefaultThreeMoves;
+
+        public static string Generate(IEnumerable<string> existingMoves)
+            => UniqueNameGenerator.Generate(existingMoves);
     }
 }

@@ -6,7 +6,7 @@ namespace Task_4.Crypto
 {
     public class HmacProofServiceBase
     {
-        private readonly JsonSerializerOptions CanonicialJsonOptions = new()
+        private static readonly JsonSerializerOptions CanonicalJsonOptions = new()
         {
             Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
@@ -22,11 +22,7 @@ namespace Task_4.Crypto
 
         public static string ComputeMoveHash(IEnumerable<string> moves, string secretKey)
         {
-            var canonicalJson = JsonSerializer.Serialize(moves, new JsonSerializerOptions
-            {
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            });
-            var canonicalJson = JsonSerializer.Serialize(moves.CanonicalJsonOptions);
+            var canonicalJson = JsonSerializer.Serialize(moves, CanonicalJsonOptions);
             var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(canonicalJson));
             return Convert.ToHexString(bytes).ToLowerInvariant();
         }
