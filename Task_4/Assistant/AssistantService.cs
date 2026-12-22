@@ -26,7 +26,7 @@ namespace Task_4.Assistant
             CancellationToken cancellationToken = default)
         {
             var moves = request.Moves;
-            if (moves.Count < 3 || moves.Count % 2 == 0) {
+            if (((IReadOnlyCollection<string>)moves).Count < 3 || ((IReadOnlyCollection<string>)moves).Count % 2 == 0) {
 
                 return new AssistantAskResponse(
                "Список ходов должен содержать нечётное количество элементов >= 3.", "fallback", moves);
