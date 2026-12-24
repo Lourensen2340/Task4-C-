@@ -11,6 +11,7 @@ namespace Task_4
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            var aiBaseUrl = builder.Configuration["AI:BaseUrl"];
 
             builder.Services.AddRazorPages();
             builder.Services.AddHttpClient();
@@ -165,7 +166,7 @@ namespace Task_4
                             model,
                             messages = new[]
                             {
-                                new { role = "system", content = $"Правила круга (N={moves.Length}): {circleDescription}. Отвечай кратко на русском." },
+                                new { role = "system", content = $"Правила круга (N={moves.Length}): {circleDescription}. Отвечай кратко на языке запроса." },
                                 new { role = "user", content = question }
                             }
                         };
