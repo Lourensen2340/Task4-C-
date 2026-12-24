@@ -37,6 +37,8 @@ const els = {
     btnAddPair: document.getElementById("btn-add-pair"),
     btnRemovePair: document.getElementById("btn-remove-pair"),
     btnResetMoves: document.getElementById("btn-reset-moves"),
+    newMoveInput: document.getElementById("new-move-input"),
+    btnAddCustomMove: document.getElementById("btn-add-custom-move"),
     settingsError: document.getElementById("settings-error"),
     assistantQuestion: document.getElementById("assistant-question"),
     btnAskAssistant: document.getElementById("btn-ask-assistant"),
@@ -269,6 +271,53 @@ els.btnResetMoves?.addEventListener("click", async () => {
     await startRound();
 });
 
+function setSettingsError(message = "") {
+    if (els.settingsError) els.settingsError.textContent = message;
+}
+
+async function addCustomMove() {
+    setSettingsError("");
+    const raw = (els.newMoveInput?.value ?? "").replace(/\s+/g, " ").trim();
+
+    if (!raw) {
+        setSettingsError("Введите название хода.");
+        return;
+    }
+
+    const exists = state.moves.some((m) => m.toLowerCase() === raw.toLowerCase());
+    if (exists) {
+        setSettingsError("Такой ход уже есть в списке.");
+        return;
+    }
+
+    state.moves = [...state.moves, raw];
+    if (els.newMoveInput) {
+        els.newMoveInput.value = "";
+        els.newMoveInput.focus();
+    }
+
+    dragController?.render();
+    renderMovesBoard();
+
+    if (state.moves.length < 3 || state.moves.length % 2 === 0) {
+        setSettingsError(
+            `Добавлено (${state.moves.length}). Для старта раунда нужно нечётное N >= 3 — добавьте ещё 1 ход.`
+        );
+        return;
+    }
+
+    saveMoves(state.moves);
+    await startRound();
+}
+
+els.btnAddCustomMove?.addEventListener("click", addCustomMove);
+els.newMoveInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        addCustomMove();
+    }
+});
+
 // Проверка и симуляция подделки
 els.btnVerifyProof?.addEventListener("click", async () => {
     if (!state.lastPlayResult) return;
@@ -323,3 +372,4 @@ els.btnAskAssistant?.addEventListener("click", async () => {
 dragController?.render();
 renderMovesBoard();
 startRound();
+
