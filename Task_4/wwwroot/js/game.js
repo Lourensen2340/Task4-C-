@@ -4,9 +4,6 @@ import { initDragMoves } from "./drag-moves.js";
 const DEFAULT_MOVES = ["Rock", "Paper", "Scissors"];
 const FALLBACK_POOL = [
     "Osiris", "Fire", "Borg", "Frost", "Volt", "Hydra", "Chronos",
-    "Nova", "Eclipse", "Titan", "Mirage", "Venom", "Aether", "Golem"
-];
-
 const state = {
     moves: loadMoves(),
     currentRound: null,     // ответ /api/round/start
@@ -327,6 +324,15 @@ els.btnVerifyProof?.addEventListener("click", async () => {
         state.moves
     );
 });
+
+if (result.error) {
+    if (els.proofMovesMatch) els.proofMovesMatch.textContent = "Ошибка проверки";
+    if (els.proofHmacValid) {
+        els.proofHmacValid.textContent = result.error;
+        els.proofHmacValid.className = "text-danger fw-bold";
+    }
+    return;
+}
 
 els.btnTamperTest?.addEventListener("click", async () => {
     if (!state.lastPlayResult) return;

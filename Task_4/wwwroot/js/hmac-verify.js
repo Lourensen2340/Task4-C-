@@ -16,6 +16,11 @@ function bytesToHex(buffer) {
         .map((b) => b.toString(16).padStart(2, "0"))
         .join("");
 }
+function hexToBytes(hex) {
+    const clean = String(hex ?? "").trim().toLowerCase();
+    if (clean.length === 0 || clean.length % 2 !== 0 || !/^[0-9a-f]+$/.test(clean)) {
+        throw new Error("Invalid hex string");
+    }
 
 function constantTimeEqualHex(a, b) {
     const x = String(a ?? "").trim().toLowerCase();
